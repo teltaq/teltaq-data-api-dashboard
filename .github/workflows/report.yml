@@ -1,0 +1,29 @@
+name: Publish a report (example)
+
+# An example of sharing a report as a static page: build it on a schedule and keep it as an artifact.
+# Set the repository secret TELTAQ_API_KEY and the variable TELTAQ_REPORT_ID to use it.
+on:
+  workflow_dispatch:
+  # schedule:
+  #   - cron: "17 7 * * 1"   # Mondays at 07:17 UTC
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    if: ${{ vars.TELTAQ_REPORT_ID != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python dashboard.py report "$TELTAQ_REPORT_ID" --html report.html
+        env:
+          TELTAQ_API_KEY: ${{ secrets.TELTAQ_API_KEY }}
+          TELTAQ_REPORT_ID: ${{ vars.TELTAQ_REPORT_ID }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: report
+          path: report.html

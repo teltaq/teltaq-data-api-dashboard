@@ -1,0 +1,896 @@
+{
+  "GET /datasets": {
+    "object": "list",
+    "data": [
+      {
+        "id": "9368c0f2-3012-4590-9fa4-3a48c7cfccbc",
+        "object": "dataset",
+        "name": "GA4 revenue",
+        "freshness": "fresh",
+        "fresh_at": "2026-11-30T00:00:00",
+        "time_field": "date",
+        "version": 1,
+        "fields": [
+          {
+            "key": "date",
+            "label": "Date",
+            "type": "date",
+            "role": "time",
+            "semantic": "time",
+            "unit": null
+          },
+          {
+            "key": "channel",
+            "label": "Channel",
+            "type": "string",
+            "role": "dimension",
+            "semantic": "category",
+            "unit": null
+          },
+          {
+            "key": "campaign",
+            "label": "Campaign",
+            "type": "string",
+            "role": "dimension",
+            "semantic": "category",
+            "unit": null
+          },
+          {
+            "key": "revenue",
+            "label": "Revenue",
+            "type": "integer",
+            "role": "measure",
+            "semantic": "count",
+            "unit": null
+          },
+          {
+            "key": "ctr",
+            "label": "CTR",
+            "type": "integer",
+            "role": "measure",
+            "semantic": "ratio",
+            "unit": null
+          }
+        ]
+      },
+      {
+        "id": "520de58f-6183-4277-ad18-d6c242a8163b",
+        "object": "dataset",
+        "name": "Ad spend",
+        "freshness": "fresh",
+        "fresh_at": "2026-11-30T00:00:00",
+        "time_field": "day",
+        "version": 1,
+        "fields": [
+          {
+            "key": "day",
+            "label": "Day",
+            "type": "date",
+            "role": "time",
+            "semantic": "time",
+            "unit": null
+          },
+          {
+            "key": "source",
+            "label": "Source",
+            "type": "string",
+            "role": "dimension",
+            "semantic": "category",
+            "unit": null
+          },
+          {
+            "key": "spend",
+            "label": "Spend",
+            "type": "integer",
+            "role": "measure",
+            "semantic": "count",
+            "unit": null
+          }
+        ]
+      }
+    ]
+  },
+  "GET /metrics": {
+    "object": "list",
+    "data": [
+      {
+        "key": "revenue",
+        "object": "metric",
+        "name": "Revenue",
+        "type": "currency",
+        "unit": null,
+        "version": 1,
+        "description": null,
+        "explain": "Revenue = sum of revenue in GA4 revenue"
+      },
+      {
+        "key": "spend",
+        "object": "metric",
+        "name": "Spend",
+        "type": "currency",
+        "unit": null,
+        "version": 1,
+        "description": null,
+        "explain": "Spend = sum of spend in Ad spend"
+      },
+      {
+        "key": "roas",
+        "object": "metric",
+        "name": "ROAS",
+        "type": "number",
+        "unit": null,
+        "version": 1,
+        "description": null,
+        "explain": "ROAS = Revenue ÷ Spend\n  Revenue = sum of revenue in GA4 revenue\n  Spend = sum of spend in Ad spend"
+      }
+    ]
+  },
+  "GET /dimensions": {
+    "object": "list",
+    "data": [
+      {
+        "key": "channel",
+        "object": "dimension",
+        "name": "Channel"
+      }
+    ]
+  },
+  "GET /reports": {
+    "object": "list",
+    "data": [
+      {
+        "id": "3e9b542a-e5d1-49f0-b10a-cb27a781ef6e",
+        "object": "report",
+        "name": "Marketing overview",
+        "version": 1,
+        "description": null,
+        "data_collection_id": null
+      }
+    ]
+  },
+  "GET /reports/3e9b542a-e5d1-49f0-b10a-cb27a781ef6e": {
+    "id": "3e9b542a-e5d1-49f0-b10a-cb27a781ef6e",
+    "object": "report",
+    "name": "Marketing overview",
+    "version": 1,
+    "data_collection_id": null,
+    "spec": {
+      "version": 2,
+      "widgets": [],
+      "pages": [
+        {
+          "id": "overview",
+          "title": "Overview",
+          "widgets": [
+            {
+              "id": "kpis",
+              "type": "kpi_row",
+              "title": "Key figures",
+              "source": {
+                "kind": "query",
+                "query": {
+                  "metrics": [
+                    "revenue",
+                    "spend",
+                    "roas"
+                  ],
+                  "dimensions": [],
+                  "filters": [],
+                  "time": {
+                    "range": {
+                      "relative": "last_7_days",
+                      "start": null,
+                      "end": null
+                    },
+                    "grain": "none",
+                    "compare": "none"
+                  },
+                  "sort": [],
+                  "limit": 1000,
+                  "suite_id": null,
+                  "data_collection_id": null,
+                  "timezone": null,
+                  "allow_not_set": false
+                },
+                "pin_time": false,
+                "pin_filters": false
+              },
+              "field": null,
+              "options": {},
+              "layout": {
+                "w": 6,
+                "h": 2
+              }
+            },
+            {
+              "id": "daily",
+              "type": "line",
+              "title": "Revenue by day",
+              "source": {
+                "kind": "query",
+                "query": {
+                  "metrics": [
+                    "revenue"
+                  ],
+                  "dimensions": [],
+                  "filters": [],
+                  "time": {
+                    "range": {
+                      "relative": "last_7_days",
+                      "start": null,
+                      "end": null
+                    },
+                    "grain": "day",
+                    "compare": "none"
+                  },
+                  "sort": [],
+                  "limit": 1000,
+                  "suite_id": null,
+                  "data_collection_id": null,
+                  "timezone": null,
+                  "allow_not_set": false
+                },
+                "pin_time": false,
+                "pin_filters": false
+              },
+              "field": null,
+              "options": {},
+              "layout": {
+                "w": 6,
+                "h": 2
+              }
+            },
+            {
+              "id": "by_channel",
+              "type": "bar",
+              "title": "Revenue by channel",
+              "source": {
+                "kind": "query",
+                "query": {
+                  "metrics": [
+                    "revenue"
+                  ],
+                  "dimensions": [
+                    "channel"
+                  ],
+                  "filters": [],
+                  "time": {
+                    "range": {
+                      "relative": "last_7_days",
+                      "start": null,
+                      "end": null
+                    },
+                    "grain": "none",
+                    "compare": "none"
+                  },
+                  "sort": [],
+                  "limit": 1000,
+                  "suite_id": null,
+                  "data_collection_id": null,
+                  "timezone": null,
+                  "allow_not_set": false
+                },
+                "pin_time": false,
+                "pin_filters": false
+              },
+              "field": null,
+              "options": {},
+              "layout": {
+                "w": 6,
+                "h": 2
+              }
+            }
+          ],
+          "filters": null,
+          "time": null
+        },
+        {
+          "id": "detail",
+          "title": "Detail",
+          "widgets": [
+            {
+              "id": "table",
+              "type": "table",
+              "title": "Channels",
+              "source": {
+                "kind": "query",
+                "query": {
+                  "metrics": [
+                    "revenue",
+                    "spend",
+                    "roas"
+                  ],
+                  "dimensions": [
+                    "channel"
+                  ],
+                  "filters": [],
+                  "time": {
+                    "range": {
+                      "relative": "last_7_days",
+                      "start": null,
+                      "end": null
+                    },
+                    "grain": "none",
+                    "compare": "none"
+                  },
+                  "sort": [],
+                  "limit": 1000,
+                  "suite_id": null,
+                  "data_collection_id": null,
+                  "timezone": null,
+                  "allow_not_set": false
+                },
+                "pin_time": false,
+                "pin_filters": false
+              },
+              "field": null,
+              "options": {},
+              "layout": {
+                "w": 6,
+                "h": 2
+              }
+            },
+            {
+              "id": "note",
+              "type": "text",
+              "title": "Note",
+              "source": null,
+              "field": null,
+              "options": {
+                "text": "Revenue is recorded when an order ships."
+              },
+              "layout": {
+                "w": 6,
+                "h": 2
+              }
+            },
+            {
+              "id": "broken",
+              "type": "metric",
+              "title": "Missing metric",
+              "source": {
+                "kind": "query",
+                "query": {
+                  "metrics": [
+                    "nope"
+                  ],
+                  "dimensions": [],
+                  "filters": [],
+                  "time": {
+                    "range": {
+                      "relative": "last_7_days",
+                      "start": null,
+                      "end": null
+                    },
+                    "grain": "none",
+                    "compare": "none"
+                  },
+                  "sort": [],
+                  "limit": 1000,
+                  "suite_id": null,
+                  "data_collection_id": null,
+                  "timezone": null,
+                  "allow_not_set": false
+                },
+                "pin_time": false,
+                "pin_filters": false
+              },
+              "field": null,
+              "options": {},
+              "layout": {
+                "w": 6,
+                "h": 2
+              }
+            }
+          ],
+          "filters": null,
+          "time": null
+        }
+      ],
+      "filters": [],
+      "time": {
+        "range": {
+          "relative": "last_7_days",
+          "start": null,
+          "end": null
+        },
+        "grain": "none",
+        "compare": "none"
+      },
+      "theme_id": null
+    }
+  },
+  "POST /reports/3e9b542a-e5d1-49f0-b10a-cb27a781ef6e/data": {
+    "object": "report_data",
+    "report_id": "3e9b542a-e5d1-49f0-b10a-cb27a781ef6e",
+    "version": 1,
+    "widgets": [
+      {
+        "id": "kpis",
+        "status": "ok",
+        "rows": [
+          {
+            "revenue": 260,
+            "spend": 70,
+            "roas": 3.7142857142857144
+          }
+        ],
+        "query_columns": [
+          {
+            "key": "revenue",
+            "label": "Revenue",
+            "kind": "metric",
+            "type": "currency",
+            "unit": null,
+            "format": {
+              "decimals": 0,
+              "compact": false,
+              "prefix": null,
+              "suffix": null
+            }
+          },
+          {
+            "key": "spend",
+            "label": "Spend",
+            "kind": "metric",
+            "type": "currency",
+            "unit": null,
+            "format": {
+              "decimals": 0,
+              "compact": false,
+              "prefix": null,
+              "suffix": null
+            }
+          },
+          {
+            "key": "roas",
+            "label": "ROAS",
+            "kind": "metric",
+            "type": "number",
+            "unit": null,
+            "format": {
+              "decimals": 0,
+              "compact": false,
+              "prefix": null,
+              "suffix": null
+            }
+          }
+        ],
+        "warnings": [],
+        "result_id": "684904775727b1f656e5d3afc0792b7063cd254bc1e83d99781352dc82f91614",
+        "freshness": {
+          "520de58f-6183-4277-ad18-d6c242a8163b": "fresh",
+          "9368c0f2-3012-4590-9fa4-3a48c7cfccbc": "fresh"
+        },
+        "compare_range": null,
+        "columns": [
+          "revenue",
+          "spend",
+          "roas"
+        ],
+        "range": {
+          "from": "2026-11-25",
+          "to": "2026-12-01"
+        },
+        "versions": {
+          "datasets": {
+            "520de58f-6183-4277-ad18-d6c242a8163b": 1,
+            "9368c0f2-3012-4590-9fa4-3a48c7cfccbc": 1
+          },
+          "metrics": {
+            "revenue": 1,
+            "spend": 1,
+            "roas": 1
+          },
+          "models": {}
+        },
+        "page": "overview"
+      },
+      {
+        "id": "daily",
+        "status": "ok",
+        "rows": [
+          {
+            "period": "2026-11-29",
+            "revenue": 180
+          },
+          {
+            "period": "2026-11-30",
+            "revenue": 80
+          }
+        ],
+        "query_columns": [
+          {
+            "key": "period",
+            "label": "Day",
+            "kind": "period",
+            "type": "date",
+            "grain": "day"
+          },
+          {
+            "key": "revenue",
+            "label": "Revenue",
+            "kind": "metric",
+            "type": "currency",
+            "unit": null,
+            "format": {
+              "decimals": 0,
+              "compact": false,
+              "prefix": null,
+              "suffix": null
+            }
+          }
+        ],
+        "warnings": [],
+        "result_id": "6e313590b937c36a85d6914190571886c88b3d50b1369864bf999ad0e4948626",
+        "freshness": {
+          "9368c0f2-3012-4590-9fa4-3a48c7cfccbc": "fresh"
+        },
+        "compare_range": null,
+        "columns": [
+          "period",
+          "revenue"
+        ],
+        "range": {
+          "from": "2026-11-25",
+          "to": "2026-12-01"
+        },
+        "versions": {
+          "datasets": {
+            "9368c0f2-3012-4590-9fa4-3a48c7cfccbc": 1
+          },
+          "metrics": {
+            "revenue": 1
+          },
+          "models": {}
+        },
+        "page": "overview"
+      },
+      {
+        "id": "by_channel",
+        "status": "ok",
+        "rows": [
+          {
+            "channel": "Paid Search",
+            "revenue": 220
+          },
+          {
+            "channel": "Organic",
+            "revenue": 30
+          },
+          {
+            "channel": "Email",
+            "revenue": 10
+          }
+        ],
+        "query_columns": [
+          {
+            "key": "channel",
+            "label": "Channel",
+            "kind": "dimension",
+            "type": "string"
+          },
+          {
+            "key": "revenue",
+            "label": "Revenue",
+            "kind": "metric",
+            "type": "currency",
+            "unit": null,
+            "format": {
+              "decimals": 0,
+              "compact": false,
+              "prefix": null,
+              "suffix": null
+            }
+          }
+        ],
+        "warnings": [],
+        "result_id": "876a3c7acbe7a6d5901edf3ed29616eba53e4b480de0bad718cedafc6be7fea1",
+        "freshness": {
+          "9368c0f2-3012-4590-9fa4-3a48c7cfccbc": "fresh"
+        },
+        "compare_range": null,
+        "columns": [
+          "channel",
+          "revenue"
+        ],
+        "range": {
+          "from": "2026-11-25",
+          "to": "2026-12-01"
+        },
+        "versions": {
+          "datasets": {
+            "9368c0f2-3012-4590-9fa4-3a48c7cfccbc": 1
+          },
+          "metrics": {
+            "revenue": 1
+          },
+          "models": {}
+        },
+        "page": "overview"
+      },
+      {
+        "id": "table",
+        "status": "ok",
+        "rows": [
+          {
+            "channel": "Paid Search",
+            "revenue": 220,
+            "spend": 60,
+            "roas": 3.6666666666666665
+          },
+          {
+            "channel": "Organic",
+            "revenue": 30,
+            "spend": null,
+            "roas": null
+          },
+          {
+            "channel": "Email",
+            "revenue": 10,
+            "spend": 10,
+            "roas": 1.0
+          }
+        ],
+        "query_columns": [
+          {
+            "key": "channel",
+            "label": "Channel",
+            "kind": "dimension",
+            "type": "string"
+          },
+          {
+            "key": "revenue",
+            "label": "Revenue",
+            "kind": "metric",
+            "type": "currency",
+            "unit": null,
+            "format": {
+              "decimals": 0,
+              "compact": false,
+              "prefix": null,
+              "suffix": null
+            }
+          },
+          {
+            "key": "spend",
+            "label": "Spend",
+            "kind": "metric",
+            "type": "currency",
+            "unit": null,
+            "format": {
+              "decimals": 0,
+              "compact": false,
+              "prefix": null,
+              "suffix": null
+            }
+          },
+          {
+            "key": "roas",
+            "label": "ROAS",
+            "kind": "metric",
+            "type": "number",
+            "unit": null,
+            "format": {
+              "decimals": 0,
+              "compact": false,
+              "prefix": null,
+              "suffix": null
+            }
+          }
+        ],
+        "warnings": [],
+        "result_id": "8b5f9b0a73ef37119d7ad87c46c8fc1612177a12887efa00403694240b035e52",
+        "freshness": {
+          "520de58f-6183-4277-ad18-d6c242a8163b": "fresh",
+          "9368c0f2-3012-4590-9fa4-3a48c7cfccbc": "fresh"
+        },
+        "compare_range": null,
+        "columns": [
+          "channel",
+          "revenue",
+          "spend",
+          "roas"
+        ],
+        "range": {
+          "from": "2026-11-25",
+          "to": "2026-12-01"
+        },
+        "versions": {
+          "datasets": {
+            "520de58f-6183-4277-ad18-d6c242a8163b": 1,
+            "9368c0f2-3012-4590-9fa4-3a48c7cfccbc": 1
+          },
+          "metrics": {
+            "revenue": 1,
+            "spend": 1,
+            "roas": 1
+          },
+          "models": {}
+        },
+        "page": "detail"
+      },
+      {
+        "id": "note",
+        "status": "ok",
+        "value": "Revenue is recorded when an order ships.",
+        "page": "detail"
+      },
+      {
+        "id": "broken",
+        "status": "error",
+        "error": {
+          "code": "unknown_metric",
+          "message": "There's no metric 'nope' here.",
+          "fix": "Pick one from the workspace's metrics (the suite must reference it)."
+        },
+        "page": "detail"
+      }
+    ]
+  },
+  "POST /query {\"spec\": {\"dimensions\": [\"channel\"], \"metrics\": [\"revenue\", \"spend\", \"roas\"], \"sort\": [{\"direction\": \"desc\", \"key\": \"revenue\"}], \"time\": {\"range\": {\"relative\": \"last_7_days\"}}}}": {
+    "object": "query_result",
+    "result_id": "374033fc24771aabd1ad59758705cecc8e474de943d05e6af94198444b6e8432",
+    "columns": [
+      {
+        "key": "channel",
+        "label": "Channel",
+        "kind": "dimension",
+        "type": "string"
+      },
+      {
+        "key": "revenue",
+        "label": "Revenue",
+        "kind": "metric",
+        "type": "currency",
+        "unit": null,
+        "format": {
+          "decimals": 0,
+          "compact": false,
+          "prefix": null,
+          "suffix": null
+        }
+      },
+      {
+        "key": "spend",
+        "label": "Spend",
+        "kind": "metric",
+        "type": "currency",
+        "unit": null,
+        "format": {
+          "decimals": 0,
+          "compact": false,
+          "prefix": null,
+          "suffix": null
+        }
+      },
+      {
+        "key": "roas",
+        "label": "ROAS",
+        "kind": "metric",
+        "type": "number",
+        "unit": null,
+        "format": {
+          "decimals": 0,
+          "compact": false,
+          "prefix": null,
+          "suffix": null
+        }
+      }
+    ],
+    "rows": [
+      {
+        "channel": "Paid Search",
+        "revenue": 220,
+        "spend": 60,
+        "roas": 3.6666666666666665
+      },
+      {
+        "channel": "Organic",
+        "revenue": 30,
+        "spend": null,
+        "roas": null
+      },
+      {
+        "channel": "Email",
+        "revenue": 10,
+        "spend": 10,
+        "roas": 1.0
+      }
+    ],
+    "truncated": false,
+    "range": {
+      "from": "2026-11-25",
+      "to": "2026-12-01"
+    },
+    "compare_range": null,
+    "warnings": [],
+    "empty_metrics": [],
+    "versions": {
+      "datasets": {
+        "520de58f-6183-4277-ad18-d6c242a8163b": 1,
+        "9368c0f2-3012-4590-9fa4-3a48c7cfccbc": 1
+      },
+      "metrics": {
+        "revenue": 1,
+        "spend": 1,
+        "roas": 1
+      },
+      "models": {}
+    },
+    "freshness": {
+      "520de58f-6183-4277-ad18-d6c242a8163b": "fresh",
+      "9368c0f2-3012-4590-9fa4-3a48c7cfccbc": "fresh"
+    },
+    "duration_ms": 78,
+    "cached": false
+  },
+  "POST /query {\"spec\": {\"metrics\": [\"revenue\"], \"time\": {\"grain\": \"day\", \"range\": {\"relative\": \"last_7_days\"}}}}": {
+    "object": "query_result",
+    "result_id": "6e313590b937c36a85d6914190571886c88b3d50b1369864bf999ad0e4948626",
+    "columns": [
+      {
+        "key": "period",
+        "label": "Day",
+        "kind": "period",
+        "type": "date",
+        "grain": "day"
+      },
+      {
+        "key": "revenue",
+        "label": "Revenue",
+        "kind": "metric",
+        "type": "currency",
+        "unit": null,
+        "format": {
+          "decimals": 0,
+          "compact": false,
+          "prefix": null,
+          "suffix": null
+        }
+      }
+    ],
+    "rows": [
+      {
+        "period": "2026-11-29",
+        "revenue": 180
+      },
+      {
+        "period": "2026-11-30",
+        "revenue": 80
+      }
+    ],
+    "truncated": false,
+    "range": {
+      "from": "2026-11-25",
+      "to": "2026-12-01"
+    },
+    "compare_range": null,
+    "warnings": [],
+    "empty_metrics": [],
+    "versions": {
+      "datasets": {
+        "9368c0f2-3012-4590-9fa4-3a48c7cfccbc": 1
+      },
+      "metrics": {
+        "revenue": 1
+      },
+      "models": {}
+    },
+    "freshness": {
+      "9368c0f2-3012-4590-9fa4-3a48c7cfccbc": "fresh"
+    },
+    "duration_ms": 109,
+    "cached": true
+  },
+  "POST /query {\"spec\": {\"metrics\": [\"nope\"]}}": {
+    "error": {
+      "message": "There's no metric 'nope' here.",
+      "type": "invalid_request_error",
+      "param": null,
+      "code": "unknown_metric",
+      "fix": "Pick one from the workspace's metrics (the suite must reference it)."
+    }
+  },
+  "_report_id": "3e9b542a-e5d1-49f0-b10a-cb27a781ef6e"
+}
