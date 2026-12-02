@@ -15,15 +15,15 @@ jobs:
     if: ${{ vars.TELTAQ_REPORT_ID != '' }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: python dashboard.py report "$TELTAQ_REPORT_ID" --html report.html
         env:
           TELTAQ_API_KEY: ${{ secrets.TELTAQ_API_KEY }}
           TELTAQ_REPORT_ID: ${{ vars.TELTAQ_REPORT_ID }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: report
           path: report.html
